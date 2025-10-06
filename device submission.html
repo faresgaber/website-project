@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Electrycle - Register Your Electronic Device</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom scrollbar for dark mode containers */
+    .dark-scrollbar::-webkit-scrollbar {
+      width: 8px;
+    }
+    .dark-scrollbar::-webkit-scrollbar-track {
+      background: #1f2937;
+    }
+    .dark-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #3b82f6;
+      border-radius: 10px;
+      border: 2px solid #1f2937;
+    }
+    /* Radio button custom style */
+    input[type="radio"]:checked + label {
+      @apply bg-blue-600 text-white border-transparent;
+    }
+  </style>
+</head>
+<body class="bg-black text-white font-sans min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="w-full bg-black border-b border-gray-700">
+    <nav class="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+      <div class="flex items-center space-x-3">
+        <div aria-label="Electrycle logo" role="img" class="text-white font-extrabold text-xl select-none cursor-default">
+          <svg class="inline-block -mt-0.5 mr-1" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M2 12l5 5L20 4" stroke="#3b82f6"/>
+          </svg>
+          Electrycle
+        </div>
+        <ul class="hidden sm:flex space-x-6 text-sm font-medium text-gray-300">
+          <li><a href="#" class="hover:text-white">Home</a></li>
+          <li><a href="#" class="hover:text-white">About</a></li>
+          <li><a href="#" class="hover:text-white">Services</a></li>
+          <li><a href="#" class="hover:text-white">Projects &amp; Impact</a></li>
+          <li><a href="#" class="hover:text-white">FAQ</a></li>
+          <li><a href="#" class="hover:text-white">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="flex items-center space-x-3">
+        <button aria-label="Login" class="flex items-center space-x-1 border border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white rounded px-3 py-1.5 text-sm font-medium transition duration-200">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 16l4-4m0 0l-4-4m4 4H3" />
+          </svg>
+          <span>Login</span>
+        </button>
+        <button aria-label="Register" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded px-4 py-1.5 transition duration-200">
+          Register
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main content -->
+  <main class="flex-grow flex flex-col items-center justify-center px-5 py-12 max-w-3xl mx-auto w-full">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-center mb-3 max-w-lg leading-tight">
+      Register Your Electronic Device for Recycling
+    </h1>
+    <p class="text-gray-300 text-center max-w-md mb-10 px-3">
+      Facilitate the responsible disposal of your old electronics. Provide details about your device and choose your preferred delivery method.
+    </p>
+
+    <form aria-label="Electronic device recycling registration form" class="w-full bg-gray-900 rounded-3xl p-8 max-w-lg shadow-lg">
+      <fieldset class="mb-6">
+        <legend class="text-xl font-bold mb-1">Device Details</legend>
+        <p class="text-gray-400 mb-6 text-sm">Please provide details about your electronic device for recycling.</p>
+
+        <!-- Device Type -->
+        <label for="deviceType" class="block text-gray-300 font-semibold mb-2">Device Type</label>
+        <select id="deviceType" name="deviceType" required aria-required="true"
+          class="w-full bg-gray-800 text-gray-200 rounded-lg py-2 px-3 mb-6 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-1 transition">
+          <option>Laptop</option>
+          <option>Smartphone</option>
+          <option>Tablet</option>
+          <option>Desktop</option>
+          <option>Monitor</option>
+          <option>Other</option>
+        </select>
+
+        <!-- Device Condition -->
+        <div class="mb-6">
+          <span class="block text-gray-300 font-semibold mb-2">Device Condition</span>
+          <div class="flex flex-wrap gap-4 text-gray-300 text-sm">
+            <div>
+              <input type="radio" id="conditionBroken" name="deviceCondition" value="Broken" class="peer hidden" required />
+              <label for="conditionBroken" 
+                class="cursor-pointer inline-block border border-gray-700 rounded-lg px-4 py-2 peer-checked:bg-blue-600 peer-checked:text-white">
+                Broken
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="conditionUnfixable" name="deviceCondition" value="Unfixable" class="peer hidden" />
+              <label for="conditionUnfixable" 
+                class="cursor-pointer inline-block border border-gray-700 rounded-lg px-4 py-2 peer-checked:bg-blue-600 peer-checked:text-white">
+                Unfixable
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="conditionWorking" name="deviceCondition" value="Working (Unwanted)" class="peer hidden" checked />
+              <label for="conditionWorking" 
+                class="cursor-pointer inline-block border border-gray-700 rounded-lg px-4 py-2 peer-checked:bg-blue-600 peer-checked:text-white">
+                Working (Unwanted)
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery Method -->
+        <div class="mb-6">
+          <span class="block text-gray-300 font-semibold mb-2">Delivery Method</span>
+          <div class="flex flex-wrap gap-4 text-gray-300 text-sm">
+            <div>
+              <input type="radio" id="deliveryPickup" name="deliveryMethod" value="Pickup" class="peer hidden" checked />
+              <label for="deliveryPickup" 
+                class="cursor-pointer inline-block border border-gray-700 rounded-lg px-4 py-2 peer-checked:bg-blue-600 peer-checked:text-white">
+                Pickup
+              </label>
+            </div>
+            <div>
+              <input type="radio" id="deliveryDropOff" name="deliveryMethod" value="Drop Off" class="peer hidden" />
+              <label for="deliveryDropOff" 
+                class="cursor-pointer inline-block border border-gray-700 rounded-lg px-4 py-2 peer-checked:bg-blue-600 peer-checked:text-white">
+                Drop Off
+              </label>
+            </div>
+          </div>
+          <p class="mt-1 text-gray-500 text-xs max-w-sm">Pickup services may incur a small fee depending on location and device size.</p>
+        </div>
+
+        <!-- Additional Info -->
+        <label for="additionalInfo" class="block text-gray-300 font-semibold mb-2">Additional Information <span class="font-normal text-gray-500">(Optional)</span></label>
+        <textarea id="additionalInfo" name="additionalInfo" rows="4" placeholder="Provide any extra details about the device, its condition, or your request, such as model number, visible damage, or preferred pickup times..."
+         class="w-full bg-gray-800 text-gray-200 rounded-lg p-3 resize-none placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-1 transition"></textarea>
+
+      </fieldset>
+
+      <button type="submit" 
+        class="w-full bg-blue-600 hover:bg-blue-700 transition-colors py-3 rounded-full font-semibold text-white text-lg mt-2">
+        Submit Registration
+      </button>
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-blue-600 to-blue-900 text-white py-10 mt-16">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-5 gap-8">
+      <div class="sm:col-span-1 space-y-4">
+        <p class="text-sm max-w-xs">Recycling electronics for a sustainable future.</p>
+        <div class="flex space-x-4 text-white">
+          <a href="#" aria-label="Facebook" class="hover:text-gray-300 transition" title="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54v-2.89h2.54v-2.206c0-2.507 1.492-3.89 3.778-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.772-1.63 1.562v1.879h2.773l-.443 2.89h-2.33v6.987C18.343 21.128 22 16.991 22 12z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Twitter" class="hover:text-gray-300 transition" title="Twitter">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M23 3a10.9 10.9 0 01-3.14.86 4.48 4.48 0 001.98-2.48c-.87.52-1.83.9-2.87 1.11a4.48 4.48 0 00-7.64 4.09A12.73 12.73 0 013 4.8 4.48 4.48 0 004.75 9.86a4.41 4.41 0 01-2.03-.56v.06a4.48 4.48 0 003.6 4.4 4.52 4.52 0 01-2.02.08 4.48 4.48 0 004.18 3.12A8.99 8.99 0 013 18.13a12.64 12.64 0 006.86 2.01c8.23 0 12.74-6.82 12.74-12.74 0-.2 0-.4-.02-.6A9.07 9.07 0 0023 3z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="hover:text-gray-300 transition" title="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4.98 3.5c0 1.38-1.11 2.5-2.48 2.5S0 4.88 0 3.5 1.11 1 2.5 1 4.98 2.12 4.98 3.5zM.5 6h4.97v14H.5v-14zM9.5 6h4.75v1.96h.07c.66-1.25 2.27-2.56 4.66-2.56 4.98 0 5.9 3.28 5.9 7.53V20h-4.94v-6.93c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.66V20h-4.74v-14z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Company links" class="space-y-2 text-sm text-blue-200 cursor-default select-none">
+        <p class="font-semibold text-white">Company</p>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:text-white transition">About Us</a></li>
+          <li><a href="#" class="hover:text-white transition">Careers</a></li>
+          <li><a href="#" class="hover:text-white transition">Press</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Quick Links" class="space-y-2 text-sm text-blue-200 cursor-default select-none">
+        <p class="font-semibold text-white">Quick Links</p>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:text-white transition">Home</a></li>
+          <li><a href="#" class="hover:text-white transition">Services</a></li>
+          <li><a href="#" class="hover:text-white transition">Projects</a></li>
+          <li><a href="#" class="hover:text-white transition">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Legal" class="space-y-2 text-sm text-blue-200 cursor-default select-none">
+        <p class="font-semibold text-white">Legal</p>
+        <ul class="space-y-1">
+          <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white transition">Cookie Policy</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="font-semibold text-white mb-2">Stay Updated</p>
+        <form id="subscribeForm" class="flex space-x-2 max-w-xs">
+          <label for="subscribeEmail" class="sr-only">Email address</label>
+          <input type="email" id="subscribeEmail" name="subscribeEmail" placeholder="Your email address" required
+            class="flex-grow rounded px-3 py-2 text-black text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
+          <button type="submit"
+            class="bg-white text-blue-700 px-4 py-2 rounded font-semibold text-sm hover:bg-gray-100 transition">
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <hr class="border-gray-500 mt-8 max-w-7xl mx-auto" />
+  </footer>
+
+  <script>
+    // Example form submission handlers (no HTTP requests)
+    const regForm = document.querySelector('form[aria-label="Electronic device recycling registration form"]');
+    regForm.addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Registration submitted. Thank you for contributing to responsible recycling!');
+      regForm.reset();
+    });
+
+    const subscribeForm = document.getElementById('subscribeForm');
+    subscribeForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const emailInput = subscribeForm.querySelector('input[type="email"]');
+      alert('Subscribed with ' + emailInput.value + '. Thank you for staying updated!');
+      subscribeForm.reset();
+    });
+  </script>
+
+</body>
+</html>
+
